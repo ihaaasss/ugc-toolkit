@@ -765,6 +765,11 @@ $Fixes = @(
            $setup = "$($u.Hive)\Software\Microsoft\Office\16.0\Outlook\Setup"
            if (-not (Test-Path $setup)) { New-Item $setup -Force | Out-Null }
            Set-ItemProperty $setup -Name DisableRoamingSignaturesTemporaryToggle -Value 1 -Type DWord
+           # Outlook loads the banner from the signature folder as a *linked* picture. Without this
+           # setting it sends only the link (a path on this PC), so recipients see no image.
+           $mailOpt = "$($u.Hive)\Software\Microsoft\Office\16.0\Outlook\Options\Mail"
+           if (-not (Test-Path $mailOpt)) { New-Item $mailOpt -Force | Out-Null }
+           Set-ItemProperty $mailOpt -Name 'Send Pictures With Document' -Value 1 -Type DWord
 
            "Signature '$sigName' created for $($u.Name)"
            "  $name | $title | $email | $phone"
